@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RAFA post</title>
+<style>
+:root{--navy:#10202F;--navy2:#0B1722;--ink:#10202F;--aqua:#00F5D4;--aqua-d:#00BFA6;--mist:#B9C8D2;--white:#FFFFFF;--paper:#F2F6F5;--red:#FF5A5F;--amber:#FFC24B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.post{position:relative;overflow:hidden;width:1080px;height:1350px;background:var(--navy);color:var(--white);display:flex;flex-direction:column;padding:72px 76px 64px}
+.post.story{height:1920px;padding:170px 150px 330px 76px}
+.story h1{font-size:104px}
+.story .sub{font-size:40px}
+.post.wide{width:1600px;height:900px;padding:64px 80px}
+.post::before{content:"";position:absolute;width:1100px;height:1100px;right:-420px;top:-380px;border-radius:50%;background:radial-gradient(circle,rgba(0,245,212,.22) 0%,rgba(0,245,212,0) 62%);pointer-events:none}
+.post::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,0) 70%);pointer-events:none}
+.post.light{background:var(--paper);color:var(--ink)}
+.post.light::before{background:radial-gradient(circle,rgba(0,191,166,.20) 0%,rgba(0,191,166,0) 62%)}
+.post.light::after{background-image:linear-gradient(rgba(16,32,47,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(16,32,47,.05) 1px,transparent 1px)}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{height:58px}
+.brand span{font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:40px;letter-spacing:-.5px}
+.tag{font-weight:800;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);background:var(--aqua);padding:12px 22px;border-radius:999px}
+.light .tag{background:var(--navy);color:var(--aqua)}
+.copy{position:relative;z-index:2;margin-top:64px}
+.story .copy{margin-top:110px}
+h1{font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:96px;line-height:1.02;letter-spacing:-2.6px;max-width:930px}
+h1 em{font-style:normal;color:var(--aqua)}
+.light h1 em{color:var(--aqua-d)}
+.sub{margin-top:30px;font-size:38px;line-height:1.34;font-weight:500;color:var(--mist);max-width:880px}
+.light .sub{color:#45596A}
+.stage{position:relative;z-index:2;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:26px 0 22px}
+.fit{flex-shrink:0;transform-origin:center center}
+.foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:30px;border-top:2px solid rgba(255,255,255,.12)}
+.light .foot{border-top-color:rgba(16,32,47,.12)}
+.cta{font-weight:800;font-size:31px;letter-spacing:-.2px;white-space:nowrap}
+.cta b{color:var(--aqua)}
+.light .cta b{color:var(--aqua-d)}
+.note{font-size:22px;font-weight:600;color:var(--mist);text-align:right;max-width:360px;line-height:1.3}
+.light .note{color:#516575}
+/* phone */
+.phone{width:400px;height:640px;border-radius:58px;background:#0A141D;border:10px solid #22384A;box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.05);padding:34px 22px 22px;display:flex;flex-direction:column;gap:16px;position:relative}
+.light .phone{border-color:#16293A;box-shadow:0 40px 90px rgba(16,32,47,.28)}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:22px;border-radius:14px;background:#22384A}
+.app-h{display:flex;align-items:center;justify-content:space-between;color:#fff;font-weight:800;font-size:24px;margin-top:6px}
+.app-h small{font-size:17px;color:#7F96A6;font-weight:600}
+.bal{background:linear-gradient(135deg,#123247,#0F2536);border:1px solid #23435A;border-radius:24px;padding:20px;color:#fff}
+.bal .l{font-size:16px;color:#8FA6B5;font-weight:600}
+.bal .v{font-family:"Inter Display",Inter;font-size:40px;font-weight:800;margin-top:4px;letter-spacing:-1px}
+.note-card{background:#fff;color:var(--ink);border-radius:22px;padding:18px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.dot{width:50px;height:50px;border-radius:50%;background:var(--aqua);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.note-card .t{font-weight:800;font-size:20px}
+.note-card .s{font-size:16px;color:#5D7080;font-weight:600;margin-top:2px}
+.note-card .a{margin-left:auto;font-weight:800;font-size:21px;color:#0A8F7C;white-space:nowrap}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px;background:#0F2231;border:1px solid #1E3A4E;border-radius:18px;padding:14px 16px;color:#fff;font-weight:700;font-size:18px}
+.row .ic{width:38px;height:38px;border-radius:12px;background:rgba(0,245,212,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.row .r{margin-left:auto;color:var(--aqua);font-size:17px}
+.bubble{position:absolute;background:#fff;color:var(--ink);border-radius:26px;padding:22px 24px;box-shadow:0 24px 50px rgba(0,0,0,.35);font-weight:700}
+.bad{position:absolute;width:74px;height:74px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(255,90,95,.4)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);font-weight:800;font-size:26px;color:#fff}
+.light .chip{background:#fff;border-color:rgba(16,32,47,.12);color:var(--ink)}
+.vcard{width:640px;height:400px;border-radius:38px;background:linear-gradient(130deg,#0E2A3B 0%,#11455A 45%,#00BFA6 100%);box-shadow:0 40px 80px rgba(0,0,0,.45);position:relative;padding:40px 44px;color:#fff;overflow:hidden}
+.vcard::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-200px;bottom:-300px;background:rgba(0,245,212,.25)}
+.chipgold{width:78px;height:58px;border-radius:12px;background:linear-gradient(135deg,#F7D774,#C9A23A);margin-top:34px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{background:#0F2231;border:1px solid #1E3A4E;border-radius:22px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:12px;font-weight:800;font-size:19px}
+.tile .ic{width:46px;height:46px;border-radius:14px;background:rgba(0,245,212,.14);display:flex;align-items:center;justify-content:center}
+.toast{background:var(--aqua);color:var(--navy);border-radius:18px;padding:16px 18px;font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px}
+.win{width:760px;border-radius:28px;background:#fff;color:var(--ink);box-shadow:0 40px 80px rgba(0,0,0,.4);overflow:hidden}
+.win .bar{height:58px;background:#E8EEF0;display:flex;align-items:center;gap:10px;padding:0 22px}
+.win .bar i{width:16px;height:16px;border-radius:50%;background:#C6D0D5;display:block}
+.win .url{margin-left:16px;flex:1;height:34px;border-radius:17px;background:#fff;display:flex;align-items:center;padding:0 16px;font-size:18px;color:#6B7C88;font-weight:600}
+.big-qr{background:#fff;border-radius:28px;padding:22px;display:flex;align-items:center;justify-content:center}
+.arrow{font-size:72px;font-weight:800;color:var(--aqua)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const LOGO = "logo.png";
+const QR = "qr.png";
+const I = {
+  check:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10202F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  x:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  bolt:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00F5D4" stroke-width="2.4" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+  phone:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00F5D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+  wifi:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00F5D4" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="#00F5D4"/></svg>',
+  tv:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00F5D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>',
+  bank:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00F5D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>',
+  send:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00F5D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>',
+  lock:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00F5D4" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  cart:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10202F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6"/></svg>'
+};
+function phone(inner){return `<div class="phone"><div class="notch"></div>${inner}</div>`}
+function appHead(t){return `<div class="app-h">${t||'RafaPay'}<small>Today</small></div>`}
+const V = {
+  alert(){return `<div style="position:relative;width:860px;height:660px">
+    <div style="position:absolute;left:0;top:10px">${phone(appHead()+`<div class="bal"><div class="l">Your RAFA account</div><div class="v">₦ ••••••</div></div>
+      <div class="note-card"><div class="dot">${I.check}</div><div><div class="t">Payment received</div><div class="s">Just now</div></div><div class="a">+₦25,000</div></div>
+      <div class="rows"><div class="row"><div class="ic">${I.bank}</div>Transfer in<span class="r">09:42</span></div><div class="row"><div class="ic">${I.bank}</div>Transfer in<span class="r">09:15</span></div></div>`)}</div>
+    <div class="bubble" style="right:0;top:150px;width:400px;transform:rotate(4deg)"><div style="font-size:18px;color:#6B7C88;font-weight:700">SMS · just now</div><div style="font-size:30px;margin-top:8px;line-height:1.2">CREDIT ALERT!!! ₦25,000 has been sent to you</div></div>
+    <div class="bad" style="right:330px;top:110px">${I.x}</div>
+    <div class="chip" style="position:absolute;right:20px;top:420px;background:var(--aqua);color:var(--navy);border:none">✓ Check the app, not the SMS</div>
+  </div>`},
+  dollar_card(){return `<div style="display:flex;flex-direction:column;align-items:center;gap:40px">
+    <div class="vcard" style="transform:rotate(-5deg)"><div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1"><div style="display:flex;align-items:center;gap:12px"><img src="${LOGO}" style="height:44px"><b style="font-family:'Inter Display';font-size:32px">RafaPay</b></div><b style="font-size:24px;letter-spacing:2px">VIRTUAL · USD</b></div>
+      <div class="chipgold" style="position:relative;z-index:1"></div>
+      <div style="position:relative;z-index:1;margin-top:40px;font-size:40px;letter-spacing:6px;font-weight:700">•••• •••• •••• ••••</div>
+      <div style="position:relative;z-index:1;margin-top:20px;font-size:22px;font-weight:700;color:#CFEDEA">DOLLAR CARD</div></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center"><span class="chip">Subscriptions</span><span class="chip">Online shopping</span><span class="chip">Apps &amp; tools</span></div></div>`},
+  sell_vas(){return `<div style="display:flex;align-items:center;gap:60px">${phone(appHead('Sell & earn')+`<div class="grid4">
+      <div class="tile"><div class="ic">${I.phone}</div>Airtime</div><div class="tile"><div class="ic">${I.wifi}</div>Data</div>
+      <div class="tile"><div class="ic">${I.bolt}</div>Electricity</div><div class="tile"><div class="ic">${I.tv}</div>TV</div></div>
+      <div class="toast">${I.check} Sale done · commission earned</div>`)}
+    <div style="display:flex;flex-direction:column;gap:18px"><span class="chip">MTN</span><span class="chip">Airtel</span><span class="chip">Glo</span><span class="chip">9mobile</span></div></div>`},
+  qr(){return `<div style="display:flex;align-items:center;gap:56px">${phone(`<div class="app-h" style="justify-content:center">Scan to pay</div><div class="big-qr" style="margin-top:20px"><img src="${QR}" style="width:300px;height:300px;image-rendering:pixelated"></div><div style="text-align:center;color:#fff;font-weight:800;font-size:22px;margin-top:10px">Your Business Name</div><div style="text-align:center;color:#7F96A6;font-weight:600;font-size:17px">RAFA QR</div>`)}
+    <div style="display:flex;flex-direction:column;gap:22px;max-width:330px"><div class="note-card"><div class="dot">${I.check}</div><div><div class="t">Paid</div><div class="s">Just now · QR</div></div></div><span class="chip">No cash wahala</span><span class="chip">No change wahala</span></div></div>`},
+  transfer(){return `<div style="display:flex;align-items:center;gap:44px">
+    <div style="width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08);border:3px solid rgba(0,245,212,.5);display:flex;align-items:center;justify-content:center;font-family:'Inter Display';font-weight:800;font-size:56px">You</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px"><div class="toast" style="font-size:30px;padding:18px 26px">FREE · instant</div><div class="arrow">→</div><div style="font-weight:700;font-size:24px;color:var(--mist)">RAFA to RAFA</div></div>
+    <div style="width:220px;height:220px;border-radius:50%;background:var(--aqua);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Inter Display';font-weight:800;font-size:46px;text-align:center;line-height:1.05">Your<br>people</div></div>`},
+  airtime_cash(){return `<div style="display:flex;align-items:center;gap:46px">
+    <div style="display:flex;flex-direction:column;gap:18px"><span class="chip" style="font-size:30px">MTN airtime</span><span class="chip" style="font-size:30px">Airtel airtime</span><span class="chip" style="font-size:30px">Glo airtime</span></div>
+    <div class="arrow" style="font-size:110px">→</div>
+    <div style="width:330px;height:330px;border-radius:44px;background:var(--aqua);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 30px 70px rgba(0,245,212,.25)"><div style="font-family:'Inter Display';font-weight:800;font-size:120px;line-height:1">₦</div><div style="font-weight:800;font-size:34px">Cash in your</div><div style="font-weight:800;font-size:34px">RAFA wallet</div></div></div>`},
+  checkout(){return `<div class="win"><div class="bar"><i></i><i></i><i></i><div class="url">yourwebsite.ng/checkout</div></div>
+    <div style="display:flex;gap:30px;padding:34px">
+      <div style="width:250px;height:250px;border-radius:24px;background:linear-gradient(135deg,#FFE2B8,#FFB86B);display:flex;align-items:center;justify-content:center;font-size:110px">👜</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:14px"><div style="font-weight:800;font-size:32px">Ankara tote bag</div><div style="font-size:22px;color:#6B7C88;font-weight:600">Qty 1</div>
+      <div style="margin-top:auto;height:76px;border-radius:20px;background:var(--navy);color:var(--aqua);display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:28px"><img src="${LOGO}" style="height:34px">Pay with RAFA</div>
+      <div style="font-size:18px;color:#6B7C88;font-weight:600;text-align:center">Payment shows in your RAFA app</div></div></div></div>`},
+  crypto_naira(){return `<div style="display:flex;align-items:center;gap:46px">
+    <div style="display:flex;flex-direction:column;gap:18px"><span class="chip" style="font-size:30px">Client pays in crypto</span><span class="chip" style="font-size:30px">Freelance &amp; remote work</span><span class="chip" style="font-size:30px">Creators</span></div>
+    <div class="arrow" style="font-size:110px">→</div>
+    <div style="width:330px;height:330px;border-radius:44px;background:var(--aqua);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 30px 70px rgba(0,245,212,.25)"><div style="font-family:'Inter Display';font-weight:800;font-size:120px;line-height:1">₦</div><div style="font-weight:800;font-size:34px">Naira in your</div><div style="font-weight:800;font-size:34px">RAFA wallet</div></div></div>`},
+  bills(){return phone(appHead('Pay bills')+`<div class="grid4"><div class="tile"><div class="ic">${I.bolt}</div>Electricity</div><div class="tile"><div class="ic">${I.tv}</div>DStv / GOtv</div><div class="tile"><div class="ic">${I.wifi}</div>Internet</div><div class="tile"><div class="ic">${I.phone}</div>Airtime</div></div><div class="toast">${I.check} Token sent</div>`)}
+};
+function render(s){
+  const cls = ['post', s.format==='story'?'story':'', s.format==='wide'?'wide':'', s.theme==='light'?'light':''].join(' ');
+  document.getElementById('root').innerHTML = `<div class="${cls}">
+    <div class="top"><div class="brand"><img src="${LOGO}"><span>RafaPay</span></div>${s.tag?`<div class="tag">${s.tag}</div>`:''}</div>
+    <div class="copy"><h1>${s.headline}</h1>${s.sub?`<p class="sub">${s.sub}</p>`:''}</div>
+    <div class="stage">${s.visual&&V[s.visual]?`<div class="fit">${V[s.visual]()}</div>`:''}</div>
+    <div class="foot"><div class="cta">Download RAFA on <b>Google Play</b> · rafa.ng</div>${s.note?`<div class="note">${s.note}</div>`:''}</div>
+  </div>`;
+  const stage = document.querySelector('.stage'), fit = document.querySelector('.fit');
+  if (fit) {
+    const cap = s.format === 'story' ? 1.3 : 1;
+    const sc = Math.min(cap, stage.clientHeight / fit.offsetHeight, stage.clientWidth / fit.offsetWidth);
+    fit.style.transform = `scale(${sc})`;
+  }
+}
+window.render = render;
+</script>
+</body>
+</html>
