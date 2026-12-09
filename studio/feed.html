@@ -101,7 +101,15 @@ const V = {
     <div style="position:absolute;left:0;top:10px">${phone(appHead()+`<div class="bal"><div class="l">Your RAFA account</div><div class="v">₦ ••••••</div></div>
       <div class="note-card"><div class="dot">${I.check}</div><div><div class="t">Payment received</div><div class="s">Just now</div></div><div class="a">+₦25,000</div></div>
       <div class="rows"><div class="row"><div class="ic">${I.bank}</div>Transfer in<span class="r">09:42</span></div><div class="row"><div class="ic">${I.bank}</div>Transfer in<span class="r">09:15</span></div></div>`)}</div>
-    <div class="bubble" style="right:0;top:150px;width:400px;transform:rotate(4deg)"><div style="font-size:18px;color:#6B7C88;font-weight:700">SMS · just now</div><div style="font-size:30px;margin-top:8px;line-height:1.2">CREDIT ALERT!!! ₦25,000 has been sent to you</div></div>
+    <div class="bubble" style="right:0;top:150px;width:400px;transform:rotate(4deg)"><div style="font-size:18px;color:#6B7C88;font-weight:700;padding-left:52px">SMS · just now</div><div style="font-size:30px;margin-top:8px;line-height:1.2">CREDIT ALERT!!! ₦25,000 has been sent to you</div></div>
+    <div class="bad" style="right:330px;top:110px">${I.x}</div>
+    <div class="chip" style="position:absolute;right:20px;top:420px;background:var(--aqua);color:var(--navy);border:none">✓ Check the app, not the SMS</div>
+  </div>`},
+  fake_alert(){return `<div style="position:relative;width:860px;height:660px">
+    <div style="position:absolute;left:0;top:10px">${phone(appHead()+`<div class="bal"><div class="l">Your RAFA account</div><div class="v">₦ ••••••</div></div>
+      <div class="note-card" style="background:rgba(255,255,255,.06);color:#fff;border:2px dashed rgba(255,255,255,.25)"><div><div class="t" style="color:#fff">No new payment</div><div class="s" style="color:#9FB3C1">Last checked just now</div></div></div>
+      <div class="rows"><div class="row"><div class="ic">${I.bank}</div>Transfer in<span class="r">09:42</span></div><div class="row"><div class="ic">${I.bank}</div>Transfer in<span class="r">09:15</span></div></div>`)}</div>
+    <div class="bubble" style="right:0;top:150px;width:400px;transform:rotate(4deg)"><div style="font-size:18px;color:#6B7C88;font-weight:700;padding-left:52px">SMS · just now</div><div style="font-size:30px;margin-top:8px;line-height:1.2">CREDIT ALERT!!! ₦25,000 has been sent to you</div></div>
     <div class="bad" style="right:330px;top:110px">${I.x}</div>
     <div class="chip" style="position:absolute;right:20px;top:420px;background:var(--aqua);color:var(--navy);border:none">✓ Check the app, not the SMS</div>
   </div>`},
