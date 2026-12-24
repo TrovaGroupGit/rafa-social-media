@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RAFA Christmas</title>
+<style>
+:root{--navy:#10202F;--navy2:#0B1722;--aqua:#00F5D4;--aqua-d:#00BFA6;--mist:#B9C8D2;--red:#E63946;--red-d:#B5212E;--gold:#FFC24B;--gold-d:#E0A21F;--snow:#F4FBFA}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---------- Christmas logo ---------- */
+.xlogo{position:relative;width:338px;height:245px}
+.xlogo>img{position:absolute;left:0;top:0;width:338px;height:245px}
+.xlogo svg{position:absolute;overflow:visible}
+.xlogo .hat{left:92px;top:-76px;width:158px;height:130px}
+.xlogo .holly{left:-8px;top:150px;width:92px;height:80px}
+.logo-wrap{display:inline-block;padding:110px 30px 30px 40px}
+
+/* ---------- App icon ---------- */
+.icon{width:1024px;height:1024px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#173247 0%,#10202F 55%,#0B1722 100%);display:flex;align-items:center;justify-content:center}
+.icon .xlogo{transform:scale(2.05) translate(8px,30px)}
+.icon .flake{position:absolute;color:rgba(255,255,255,.55)}
+
+/* ---------- Poster ---------- */
+.post{position:relative;overflow:hidden;width:1080px;height:1350px;background:radial-gradient(ellipse at 50% 30%,#16324A 0%,#10202F 52%,#0A1520 100%);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:150px 76px 64px}
+.post.story{height:1920px;padding:200px 90px 420px}
+.lights{position:absolute;left:0;top:0;width:100%;height:150px;z-index:3}
+.sky{position:absolute;inset:0;z-index:1;pointer-events:none}
+.content{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;width:100%;flex:1}
+.post .xlogo{transform:scale(.62);margin:-40px 0 -70px}
+.story .xlogo{transform:scale(.78);margin:-10px 0 -40px}
+.kicker{margin-top:34px;font-weight:800;font-size:26px;letter-spacing:5px;text-transform:uppercase;color:var(--gold)}
+h1{margin-top:18px;font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:124px;line-height:.98;letter-spacing:-3.5px}
+h1 em{font-style:normal;color:var(--aqua)}
+.story h1{font-size:150px;margin-top:26px}
+.sub{margin-top:30px;font-size:38px;line-height:1.36;font-weight:500;color:var(--mist);max-width:860px}
+.story .sub{font-size:44px;max-width:880px}
+.sub b{color:#fff;font-weight:700}
+.scene{position:relative;flex:1;width:100%;min-height:0;margin-top:20px}
+.scene svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}
+.foot{position:relative;z-index:4;width:100%;display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:2px solid rgba(255,255,255,.12)}
+.cta{font-weight:800;font-size:31px;white-space:nowrap}
+.cta b{color:var(--aqua)}
+.safe{font-size:24px;font-weight:600;color:var(--mist);text-align:right;line-height:1.3;max-width:330px}
+.story .foot{flex-direction:column;gap:14px;justify-content:center}
+.story .safe{text-align:center;max-width:none;font-size:28px}
+.story .cta{font-size:38px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const LOGO = "logo.png";
+const HAT = `<svg class="hat" viewBox="0 0 170 140">
+  <g transform="rotate(-14 85 90)">
+    <path d="M18 98 C 34 54, 70 14, 118 10 C 140 9, 156 26, 150 44 C 140 34, 126 34, 116 42 C 120 62, 132 82, 152 98 Z" fill="#E63946"/>
+    <path d="M60 40 C 80 22, 104 12, 124 12 C 112 20, 104 30, 100 44 Z" fill="#FF6B76" opacity=".55"/>
+    <path d="M116 42 C 120 62, 132 82, 152 98 L 136 98 C 122 82, 114 64, 112 46 Z" fill="#B5212E"/>
+    <circle cx="152" cy="46" r="17" fill="#F4FBFA"/>
+    <rect x="6" y="90" width="158" height="30" rx="15" fill="#F4FBFA"/>
+    <rect x="6" y="104" width="158" height="16" rx="8" fill="#D9E8E6" opacity=".7"/>
+  </g></svg>`;
+const HOLLY = `<svg class="holly" viewBox="0 0 92 80">
+  <path d="M46 52 C 30 30, 8 34, 2 22 C 14 22, 18 12, 26 14 C 26 24, 38 22, 40 30 C 36 36, 44 44, 46 52 Z" fill="#1E9E5A"/>
+  <path d="M46 52 C 62 30, 84 34, 90 22 C 78 22, 74 12, 66 14 C 66 24, 54 22, 52 30 C 56 36, 48 44, 46 52 Z" fill="#17844A"/>
+  <circle cx="38" cy="56" r="9" fill="#E63946"/><circle cx="54" cy="56" r="9" fill="#E63946"/><circle cx="46" cy="66" r="9" fill="#C92D3A"/>
+  <circle cx="35" cy="53" r="2.6" fill="#fff" opacity=".7"/><circle cx="51" cy="53" r="2.6" fill="#fff" opacity=".7"/></svg>`;
+function xlogo(){return `<div class="xlogo"><img src="${LOGO}">${HAT}${HOLLY}</div>`}
+
+function lights(w){
+  const n=Math.round(w/90), cols=["#00F5D4","#FFC24B","#E63946","#00F5D4","#F4FBFA"];
+  let wire=`M0 28`, bulbs='';
+  for(let i=0;i<n;i++){const x0=i*w/n,x1=(i+1)*w/n,xm=(x0+x1)/2; wire+=` Q ${xm} 92 ${x1} 28`;
+    const bx=xm, by=60, c=cols[i%cols.length];
+    bulbs+=`<g><rect x="${bx-7}" y="${by-4}" width="14" height="12" rx="3" fill="#2B3F50"/>
+      <circle cx="${bx}" cy="${by+26}" r="30" fill="${c}" opacity=".18"/>
+      <ellipse cx="${bx}" cy="${by+24}" rx="13" ry="18" fill="${c}"/>
+      <ellipse cx="${bx-4}" cy="${by+18}" rx="3.5" ry="6" fill="#fff" opacity=".55"/></g>`;}
+  return `<svg class="lights" viewBox="0 0 ${w} 150"><path d="${wire}" stroke="#2B3F50" stroke-width="4" fill="none"/>${bulbs}</svg>`;
+}
+function rnd(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function sky(w,h){
+  const r=rnd(7); let s='';
+  for(let i=0;i<70;i++){const x=r()*w,y=160+r()*(h*.75),mid=(x>130&&x<w-130),o=mid?.06+r()*.12:.2+r()*.45,rad=1.5+r()*3.5;s+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#fff" opacity="${o}"/>`}
+  for(let i=0;i<10;i++){const x=(i%2? w-40-r()*60 : 40+r()*60),y=180+r()*(h*.6),k=10+r()*12,c=i%3?'#FFC24B':'#00F5D4';
+    s+=`<path d="M${x} ${y-k} L${x+k*.25} ${y-k*.25} L${x+k} ${y} L${x+k*.25} ${y+k*.25} L${x} ${y+k} L${x-k*.25} ${y+k*.25} L${x-k} ${y} L${x-k*.25} ${y-k*.25} Z" fill="${c}" opacity=".75"/>`}
+  return `<svg class="sky" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${s}</svg>`;
+}
+function gift(x,y,w,h,body,ribbon){
+  return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${body}"/>
+  <rect x="${x-8}" y="${y-22}" width="${w+16}" height="30" rx="8" fill="${body}"/><rect x="${x-8}" y="${y-22}" width="${w+16}" height="30" rx="8" fill="#000" opacity=".12"/>
+  <rect x="${x+w/2-11}" y="${y-22}" width="22" height="${h+22}" fill="${ribbon}"/>
+  <path d="M${x+w/2} ${y-22} C ${x+w/2-50} ${y-70}, ${x+w/2-62} ${y-14}, ${x+w/2} ${y-22} Z" fill="${ribbon}"/>
+  <path d="M${x+w/2} ${y-22} C ${x+w/2+50} ${y-70}, ${x+w/2+62} ${y-14}, ${x+w/2} ${y-22} Z" fill="${ribbon}"/></g>`;
+}
+function scene(W,H){
+  // tree built from aqua tiers, ornaments, star; gifts at base
+  const cx=W/2, base=H-40, tw=[420,340,250,160], th=[150,140,130,120];
+  let tiers='', y=base-70;
+  const cols=['#00BFA6','#00D9BC','#00E8C8','#00F5D4'];
+  const tops=[];
+  for(let i=0;i<4;i++){const w=tw[i],h=th[i];const top=y-h-40;
+    tiers+=`<path d="M${cx-w/2} ${y} Q ${cx} ${y+26} ${cx+w/2} ${y} L ${cx} ${top} Z" fill="${cols[i]}"/>
+            <path d="M${cx} ${top} L ${cx+w/2} ${y} Q ${cx+w/4} ${y+14} ${cx} ${y+8} Z" fill="#000" opacity=".10"/>`;
+    tops.push([y,w]); y=top+70;}
+  const starY=y-70;
+  // garland + ornaments
+  let orn=''; const oc=['#E63946','#FFC24B','#F4FBFA','#E63946','#FFC24B'];
+  tops.forEach(([yy,w],i)=>{const n=3+(i<2?1:0);
+    orn+=`<path d="M${cx-w*.42} ${yy-30} Q ${cx} ${yy+4} ${cx+w*.42} ${yy-30}" stroke="#FFC24B" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/>`;
+    for(let k=0;k<n;k++){const t=(k+1)/(n+1),ox=cx-w*.40+w*.80*t,oy=yy-22+Math.sin(t*Math.PI)*-4+ (k%2?-18:0);
+      const c=oc[(i+k)%oc.length];
+      orn+=`<circle cx="${ox}" cy="${oy}" r="15" fill="${c}"/><circle cx="${ox-5}" cy="${oy-5}" r="4.5" fill="#fff" opacity=".6"/>`}});
+  const star=`<g transform="translate(${cx} ${starY})"><circle r="70" fill="#FFC24B" opacity=".18"/><path d="M0 -46 L13 -14 L46 -14 L19 6 L29 40 L0 20 L-29 40 L-19 6 L-46 -14 L-13 -14 Z" fill="#FFC24B" stroke="#E0A21F" stroke-width="3" stroke-linejoin="round"/></g>`;
+  const trunk=`<rect x="${cx-26}" y="${base-74}" width="52" height="46" rx="6" fill="#6B4A2E"/>`;
+  const gifts=gift(cx-370,base-110,150,110,'#E63946','#FFC24B')+gift(cx-200,base-80,110,80,'#FFC24B','#E63946')
+             +gift(cx+100,base-90,120,90,'#F4FBFA','#E63946')+gift(cx+240,base-120,140,120,'#00BFA6','#FFC24B');
+  const ground=`<ellipse cx="${cx}" cy="${base-6}" rx="${W*.46}" ry="26" fill="#fff" opacity=".06"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet" style="height:100%;width:auto;max-width:100%">${ground}${trunk}${tiers}${orn}${star}${gifts}</svg>`;
+}
+
+window.render = function(s){
+  const root=document.getElementById('root');
+  if(s.mode==='logo'){root.innerHTML=`<div class="logo-wrap">${xlogo()}</div>`;return}
+  if(s.mode==='icon'){
+    const r=rnd(3);let f='';for(let i=0;i<26;i++){f+=`<div class="flake" style="left:${r()*1000}px;top:${r()*1000}px;width:${4+r()*8}px;height:${4+r()*8}px;border-radius:50%;background:#fff;opacity:${.12+r()*.35}"></div>`}
+    root.innerHTML=`<div class="icon">${f}${xlogo()}</div>`;return}
+  const story=s.format==='story', W=1080, H=story?1920:1350;
+  root.innerHTML=`<div class="post ${story?'story':''}">
+    ${sky(W,H)}${lights(W)}
+    <div class="content">
+      ${xlogo()}
+      <div class="kicker">${s.kicker}</div>
+      <h1>${s.headline}</h1>
+      <div class="sub">${s.sub}</div>
+      <div class="scene" id="scene"></div>
+    </div>
+    <div class="foot"><div class="cta">Download RAFA on <b>Google Play</b> · rafa.ng</div>${s.note?`<div class="safe">${s.note}</div>`:''}</div>
+  </div>`;
+  document.getElementById('scene').innerHTML=scene(928,660);
+};
+</script>
+</body>
+</html>
