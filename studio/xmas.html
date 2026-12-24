@@ -33,6 +33,7 @@ body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .kicker{margin-top:34px;font-weight:800;font-size:26px;letter-spacing:5px;text-transform:uppercase;color:var(--gold)}
 h1{margin-top:18px;font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:124px;line-height:.98;letter-spacing:-3.5px}
 h1 em{font-style:normal;color:var(--aqua)}
+.gold h1 em{color:var(--gold)}
 .story h1{font-size:150px;margin-top:26px}
 .sub{margin-top:30px;font-size:38px;line-height:1.36;font-weight:500;color:var(--mist);max-width:860px}
 .story .sub{font-size:44px;max-width:880px}
@@ -120,6 +121,44 @@ function scene(W,H){
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet" style="height:100%;width:auto;max-width:100%">${ground}${trunk}${tiers}${orn}${star}${gifts}</svg>`;
 }
 
+// hanging baubles along the top edge (alternative to the string of lights); centre kept clear for the logo
+function baubles(w){
+  const B=[[70,120,40,'#FFC24B'],[185,235,48,'#00F5D4'],[300,80,32,'#E63946'],[w-300,95,34,'#F4FBFA'],[w-185,215,46,'#E63946'],[w-70,135,40,'#00F5D4']];
+  let g='';
+  B.forEach(([x,len,r,c],i)=>{const cy=len+r;
+    g+=`<line x1="${x}" y1="0" x2="${x}" y2="${len-8}" stroke="#2B3F50" stroke-width="3"/>
+      <circle cx="${x}" cy="${cy}" r="${r*1.9}" fill="${c}" opacity=".10"/>
+      <rect x="${x-r*.28}" y="${len-10}" width="${r*.56}" height="${r*.42}" rx="4" fill="#C9A24A"/>
+      <circle cx="${x}" cy="${cy}" r="${r}" fill="${c}"/>
+      <path d="M${x-r} ${cy} Q ${x} ${cy+r*.38} ${x+r} ${cy}" stroke="#fff" stroke-width="${r*.16}" fill="none" opacity="${c==='#F4FBFA'?'0':'.35'}"/>
+      ${i%2?`<path d="M${x-r*.92} ${cy-r*.36} Q ${x} ${cy-r*.02} ${x+r*.92} ${cy-r*.36}" stroke="#000" stroke-width="${r*.12}" fill="none" opacity=".12"/>`:''}
+      <ellipse cx="${x-r*.36}" cy="${cy-r*.38}" rx="${r*.2}" ry="${r*.3}" fill="#fff" opacity=".6" transform="rotate(-30 ${x-r*.36} ${cy-r*.38})"/>`});
+  return `<svg class="lights" style="height:440px" viewBox="0 0 ${w} 440">${g}</svg>`;
+}
+// three candles with glowing flames on a bed of holly (alternative to the tree scene)
+function candles(W,H){
+  const cx=W/2, base=H-30, C=[[cx-150,210,'#E63946','#B5212E'],[cx,290,'#F4FBFA','#D9E8E6'],[cx+150,180,'#00BFA6','#00977F']];
+  let glow='', body='';
+  C.forEach(([x,h,c,d])=>{const top=base-70-h, fy=top-46;
+    glow+=`<circle cx="${x}" cy="${fy}" r="120" fill="url(#cg)"/>`;
+    body+=`<rect x="${x-40}" y="${top}" width="80" height="${h+20}" rx="12" fill="${c}"/>
+      <rect x="${x+14}" y="${top}" width="26" height="${h+20}" rx="10" fill="${d}" opacity=".9"/>
+      <path d="M${x-40} ${top+16} C ${x-40} ${top-4}, ${x-22} ${top-4}, ${x-22} ${top+30} C ${x-22} ${top+44}, ${x-6} ${top+44}, ${x-6} ${top+26} L ${x-6} ${top+2} L ${x-40} ${top+2} Z" fill="${c}"/>
+      <rect x="${x-2.5}" y="${top-14}" width="5" height="16" rx="2" fill="#3A2A1C"/>
+      <path d="M${x} ${fy-38} C ${x+22} ${fy-6}, ${x+20} ${fy+22}, ${x} ${fy+26} C ${x-20} ${fy+22}, ${x-22} ${fy-6}, ${x} ${fy-38} Z" fill="#FFC24B"/>
+      <path d="M${x} ${fy-14} C ${x+10} ${fy+4}, ${x+9} ${fy+18}, ${x} ${fy+20} C ${x-9} ${fy+18}, ${x-10} ${fy+4}, ${x} ${fy-14} Z" fill="#FFF6D6"/>`});
+  // holly bed: leaves fanned along the base, berries on top
+  let leaves=''; const L=[-330,-250,-170,-90,-10,70,150,230,310];
+  L.forEach((dx,i)=>{const x=cx+dx, y=base-48+(i%2?10:0), a=(i%2?18:-18)+(dx<0?-8:8), c=i%3?'#1E9E5A':'#17844A';
+    leaves+=`<path transform="rotate(${a} ${x} ${y})" d="M${x-62} ${y} C ${x-40} ${y-34}, ${x+40} ${y-34}, ${x+62} ${y} C ${x+40} ${y+30}, ${x-40} ${y+30}, ${x-62} ${y} Z" fill="${c}"/>
+      <path transform="rotate(${a} ${x} ${y})" d="M${x-54} ${y} L ${x+54} ${y}" stroke="#0F6B3A" stroke-width="3"/>`});
+  let berries=''; [[-210,-58],[-190,-40],[-228,-36],[60,-62],[80,-44],[42,-42],[250,-56],[268,-38]].forEach(([dx,dy])=>{
+    berries+=`<circle cx="${cx+dx}" cy="${base+dy}" r="13" fill="#E63946"/><circle cx="${cx+dx-4}" cy="${base+dy-4}" r="3.5" fill="#fff" opacity=".7"/>`});
+  const ground=`<ellipse cx="${cx}" cy="${base-6}" rx="${W*.46}" ry="26" fill="#fff" opacity=".06"/>`;
+  const defs=`<defs><radialGradient id="cg"><stop offset="0" stop-color="#FFC24B" stop-opacity=".45"/><stop offset="1" stop-color="#FFC24B" stop-opacity="0"/></radialGradient></defs>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet" style="height:100%;width:auto;max-width:100%">${defs}${ground}${glow}${body}${leaves}${berries}</svg>`;
+}
+
 window.render = function(s){
   const root=document.getElementById('root');
   if(s.mode==='logo'){root.innerHTML=`<div class="logo-wrap">${xlogo()}</div>`;return}
@@ -127,18 +166,18 @@ window.render = function(s){
     const r=rnd(3);let f='';for(let i=0;i<26;i++){f+=`<div class="flake" style="left:${r()*1000}px;top:${r()*1000}px;width:${4+r()*8}px;height:${4+r()*8}px;border-radius:50%;background:#fff;opacity:${.12+r()*.35}"></div>`}
     root.innerHTML=`<div class="icon">${f}${xlogo()}</div>`;return}
   const story=s.format==='story', W=1080, H=story?1920:1350;
-  root.innerHTML=`<div class="post ${story?'story':''}">
-    ${sky(W,H)}${lights(W)}
+  root.innerHTML=`<div class="post ${story?'story':''} ${s.accent==='gold'?'gold':''}">
+    ${sky(W,H)}${s.top==='baubles'?baubles(W):lights(W)}
     <div class="content">
       ${xlogo()}
       <div class="kicker">${s.kicker}</div>
-      <h1>${s.headline}</h1>
+      <h1${s.size?` style="font-size:${s.size}px"`:''}>${s.headline}</h1>
       <div class="sub">${s.sub}</div>
       <div class="scene" id="scene"></div>
     </div>
     <div class="foot"><div class="cta">Download RAFA on <b>Google Play</b> · rafa.ng</div>${s.note?`<div class="safe">${s.note}</div>`:''}</div>
   </div>`;
-  document.getElementById('scene').innerHTML=scene(928,660);
+  document.getElementById('scene').innerHTML=s.scene==='candles'?candles(928,520):scene(928,660);
 };
 </script>
 </body>
